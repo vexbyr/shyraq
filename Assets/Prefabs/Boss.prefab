@@ -309,6 +309,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bba189c5507acf842bfc6745913351c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
+  sparksFx: {fileID: 1453091660463940985, guid: 86d8c54c09d841840a7484a0e58e5dc1, type: 3}
   stats: {fileID: 11400000, guid: 0c966610ac6c42544b2fe0d078783431, type: 2}
   lassoZone: {fileID: 617360478711313069}
   smallSpiritPrefab: {fileID: 7137077556756971932, guid: b18a47587e1b73b418695df624d753aa, type: 3}

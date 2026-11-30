@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d4058a7431b3ea48a7229b915472cba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bura
+  sparksFx: {fileID: 1453091660463940985, guid: 86d8c54c09d841840a7484a0e58e5dc1, type: 3}
   drop: {fileID: 0}
   sfx: {fileID: 2457258577332051051}
   windUpClips:
