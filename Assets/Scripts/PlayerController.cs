@@ -17,6 +17,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] SfxPlayer sfx;
     [SerializeField] AudioClip[] jumpClips;
 
+    [Header("Effects")]
+    [SerializeField] GameObject landingFx;          // dust at the feet
+    [SerializeField] float landingFxHeight = 3f;    // dust only after falling at least this many units (a normal jump is ~2.5)
+
     [HideInInspector] public bool facingRight = true;   // куда смотрит Ару (читает фонарь)
 
     Rigidbody2D rb;
@@ -25,9 +29,12 @@ public class PlayerController : MonoBehaviour
     float moveX;                          // -1 влево, 0 стоим, 1 вправо
     int jumpsLeft;
     bool isGrounded;
+    bool wasGrounded;                     // isGrounded from the previous frame
+    float airTopY;                        // highest point since Aru left the ground
 
     void Awake()
     {
+        airTopY = transform.position.y;
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
@@ -68,6 +75,21 @@ public class PlayerController : MonoBehaviour
         {
             jumpsLeft = stats.maxJumps - 1;   // упала с края без прыжка: остаётся только второй
         }
+
+        // Landing dust: in the air remember the highest point, on landing compare it with the feet
+        if (!isGrounded)
+        {
+            airTopY = Mathf.Max(airTopY, transform.position.y);
+        }
+        else
+        {
+            if (!wasGrounded && airTopY - transform.position.y >= landingFxHeight)
+            {
+                Fx.Spawn(landingFx, groundCheck.position);
+            }
+            airTopY = transform.position.y;   // on the ground: start counting from here
+        }
+        wasGrounded = isGrounded;
 
         // Поворот лицом в сторону движения: спрайт нарисован вправо, влево отражаем flipX
         if (moveX > 0) facingRight = true;

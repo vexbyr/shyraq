@@ -443,6 +443,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 536f09392eb87d04da46eac8fdf4c2c7, type: 3}
   - {fileID: 8300000, guid: 3c6d5165e1e6ea845bed2e5667a4f9a4, type: 3}
   - {fileID: 8300000, guid: 0cb7a3c8c3868164ab3b44a109755af5, type: 3}
+  landingFx: {fileID: 7770719073358617085, guid: 7d2a9d6405369ac48a76d4d86bae5946, type: 3}
+  landingFxHeight: 3
   facingRight: 1
 --- !u!114 &3572312225305282130
 MonoBehaviour:
@@ -519,11 +521,13 @@ MonoBehaviour:
   heartEmpty: {fileID: 21300000, guid: 32d499578d184527a305e702b1d32cc9, type: 3}
   playerInput: {fileID: 3572312225305282130}
   lantern: {fileID: 905063206108689919}
+  deathClipLength: 1.6667
   sfx: {fileID: 9105768297818156755}
   hitClips:
   - {fileID: 8300000, guid: 6e7b28d1222732b4fb954432f1d1a864, type: 3}
   - {fileID: 8300000, guid: 92553c31de1fba74f8a51d3ff49b8096, type: 3}
   deathClip: {fileID: 8300000, guid: c6315786bc835d243a0c5507bbbba45e, type: 3}
+  deathFx: {fileID: 450747938865218714, guid: 38f65d924f728544ea6d15856e3bbd6a, type: 3}
 --- !u!114 &1502266803640098139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -543,6 +547,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d2c9f2cb80366b64db35170997fcc47e, type: 3}
   oilClips:
   - {fileID: 8300000, guid: 4c7f57b275f4dd3458f627f2dd284ca9, type: 3}
+  starFx: {fileID: 2495438359727237758, guid: b32eac72f0a02d149878a3f8de8efc95, type: 3}
 --- !u!95 &6285262005891856413
 Animator:
   serializedVersion: 7

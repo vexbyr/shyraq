@@ -25,6 +25,9 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] AudioClip[] hitClips;
     [SerializeField] AudioClip deathClip;      // мемный bruh (death_bruh), играет без изменения высоты
 
+    [Header("Effects")]
+    [SerializeField] GameObject deathFx;       // short burst of warm particles
+
     int hp;
     bool invincible;
     bool dead;                            // уже умерла — ждём перезапуска
@@ -105,6 +108,7 @@ public class PlayerHealth : MonoBehaviour
         lantern.beam.SetActive(false);
         anim.SetBool("Aiming", false);    // иначе переход Any State → Aim выбьет Ару из анимации смерти
         sfx.PlayClip(deathClip);
+        Fx.Spawn(deathFx, transform.position);
         anim.SetBool("Dead", true);       // Any State → Die, обратно не выходит (Dead больше не сбрасываем)
         Invoke(nameof(RestartLevel), deathClipLength);   // перезапуск, когда анимация смерти доиграет
     }

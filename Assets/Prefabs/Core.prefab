@@ -3365,6 +3365,7 @@ MonoBehaviour:
   sfx: {fileID: 7273687961898445380}
   winClips:
   - {fileID: 8300000, guid: d5453ba3753fa614bbeaf0af62fedc17, type: 3}
+  winFx: {fileID: 645802833497028774, guid: c77596a4e90d39a40abf06a27206ce88, type: 3}
 --- !u!114 &4495854716017130112
 MonoBehaviour:
   m_ObjectHideFlags: 0
