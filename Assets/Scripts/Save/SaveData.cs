@@ -17,6 +17,7 @@ public class SaveData
     public int totalBestScore;              // сумма лучших очков по всем уровням
     public float musicVolume;               // 0..1
     public float sfxVolume;                 // 0..1
+    public bool showFps;                    // FPS counter on screen (off by default)
 
     // Новая игра: открыт только уровень 1, рекордов нет, громкость 0,8
     public SaveData()
@@ -27,6 +28,7 @@ public class SaveData
         totalBestScore = 0;
         musicVolume = DefaultVolume;
         sfxVolume = DefaultVolume;
+        showFps = false;
     }
 
     public bool IsUnlocked(int levelNumber)
