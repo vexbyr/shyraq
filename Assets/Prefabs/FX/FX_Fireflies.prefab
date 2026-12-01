@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7723037953049779688}
   - component: {fileID: 5319428140231723032}
   - component: {fileID: 4927284477897127257}
+  - component: {fileID: 3137377994825553728}
   m_Layer: 0
   m_Name: FX_Fireflies
   m_TagString: Untagged
@@ -2307,3 +2308,17 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &3137377994825553728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4666685601558004994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6d47407e5650ac4fb878d74cbac2b5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectsSwitch
+  particles: {fileID: 5319428140231723032}
+  volume: {fileID: 0}

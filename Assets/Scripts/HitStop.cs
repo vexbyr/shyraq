@@ -22,6 +22,7 @@ public class HitStop : MonoBehaviour
 
     void Begin()
     {
+        if (!SaveSystem.Current.effectsOn) return;      // "Effects" toggle is off
         if (stopping || Time.timeScale != 1f) return;   // already stopped, or pause / results: do nothing
         StartCoroutine(Stop());
     }

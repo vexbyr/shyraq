@@ -18,6 +18,7 @@ public class SaveData
     public float musicVolume;               // 0..1
     public float sfxVolume;                 // 0..1
     public bool showFps;                    // FPS counter on screen (off by default)
+    public bool effectsOn;                  // particles, flash, shake, hit stop, post-processing (on by default)
 
     // Новая игра: открыт только уровень 1, рекордов нет, громкость 0,8
     public SaveData()
@@ -29,6 +30,7 @@ public class SaveData
         musicVolume = DefaultVolume;
         sfxVolume = DefaultVolume;
         showFps = false;
+        effectsOn = true;
     }
 
     public bool IsUnlocked(int levelNumber)

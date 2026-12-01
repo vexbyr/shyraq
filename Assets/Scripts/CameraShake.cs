@@ -14,6 +14,7 @@ public class CameraShake : MonoBehaviour
     // Strong events call this: boss hit, Aru hurt or dead, enemy defeated
     public static void Shake()
     {
+        if (!SaveSystem.Current.effectsOn) return;   // "Effects" toggle is off
         if (Camera.main == null) return;
         CameraShake shake = Camera.main.GetComponent<CameraShake>();
         if (shake != null) shake.timer = shake.duration;

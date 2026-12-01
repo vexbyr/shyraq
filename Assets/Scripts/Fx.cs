@@ -8,6 +8,7 @@ public static class Fx
     public static GameObject Spawn(GameObject prefab, Vector3 position)
     {
         if (prefab == null) return null;   // no effect assigned in the Inspector: just skip it
+        if (!SaveSystem.Current.effectsOn) return null;   // "Effects" toggle is off
         return Object.Instantiate(prefab, position, Quaternion.identity);
     }
 }

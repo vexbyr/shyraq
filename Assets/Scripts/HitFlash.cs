@@ -20,6 +20,7 @@ public class HitFlash : MonoBehaviour
 
     public void Flash()
     {
+        if (!SaveSystem.Current.effectsOn) return;   // "Effects" toggle is off
         timer = flashTime;
         SetFlash(1f);
     }
