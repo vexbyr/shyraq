@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// "Effects" toggle, made the same way as FpsToggle. Used in the pause window and in the settings window.
+// "Effects" toggle, made the same way as FpsToggle. Lives in the settings window (menu and pause use the same prefab).
 // Off = no particles, no sprite flash, no camera shake, no hit stop, no post-processing.
-// Both toggles read and write the same saved value, so they always show the same state.
+// It reads and writes the saved value, so it always shows the current state.
 public class EffectsToggle : MonoBehaviour
 {
     [SerializeField] Toggle toggle;
@@ -14,7 +14,7 @@ public class EffectsToggle : MonoBehaviour
         ShowSaved();
     }
 
-    // Runs while paused too. The other toggle may have changed the value, so we check every frame
+    // Runs while paused too. The value may change while the window is open, so we check every frame
     void Update()
     {
         ShowSaved();

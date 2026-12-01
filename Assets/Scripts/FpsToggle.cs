@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// "FPS" toggle. Used in the pause window and in the settings window.
-// Both toggles read and write the same saved value, so they always show the same state.
+// "Show FPS" toggle. Lives in the settings window (menu and pause use the same prefab).
+// It reads and writes the saved value, so it always shows the current state.
 public class FpsToggle : MonoBehaviour
 {
     [SerializeField] Toggle toggle;
@@ -14,7 +14,7 @@ public class FpsToggle : MonoBehaviour
     }
 
     // Runs while paused too (Update does not depend on Time.timeScale).
-    // The other toggle may have changed the value, so we check every frame
+    // The value may change while the window is open, so we check every frame
     void Update()
     {
         ShowSaved();
