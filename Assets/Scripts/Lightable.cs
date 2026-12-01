@@ -12,8 +12,15 @@ public class Lightable : MonoBehaviour
     // Луч вызывает этот метод каждый кадр, пока касается объекта
     public void Lit()
     {
-        if (!IsLit()) Fx.Spawn(sparksFx, transform.position);   // only the first frame of light, not every frame
+        if (!IsLit()) SpawnSparks();   // only the first frame of light, not every frame
         lastLitTime = Time.time;
+    }
+
+    // Sparks in the middle of the body: the sprite pivot is at the feet, the collider center is not
+    protected void SpawnSparks()
+    {
+        if (sparksFx == null) return;
+        Fx.Spawn(sparksFx, GetComponent<Collider2D>().bounds.center);
     }
 
     // Освещён ли объект прямо сейчас (луч касался меньше 0,1 сек назад)

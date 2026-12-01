@@ -4,9 +4,10 @@ using UnityEngine;
 // The effect prefab removes itself when it finishes (ParticleSystem Stop Action = Destroy).
 public static class Fx
 {
-    public static void Spawn(GameObject prefab, Vector3 position)
+    // Returns the new effect, or null if there is no effect to show
+    public static GameObject Spawn(GameObject prefab, Vector3 position)
     {
-        if (prefab == null) return;   // no effect assigned in the Inspector: just skip it
-        Object.Instantiate(prefab, position, Quaternion.identity);
+        if (prefab == null) return null;   // no effect assigned in the Inspector: just skip it
+        return Object.Instantiate(prefab, position, Quaternion.identity);
     }
 }

@@ -27,7 +27,7 @@ public class PlayerPickups : MonoBehaviour
         {
             levelManager.AddStar();
             sfx.Play(starClips);
-            Fx.Spawn(starFx, other.transform.position);
+            Fx.Spawn(starFx, other.bounds.center);   // middle of the star, not its pivot at the bottom
             Destroy(other.gameObject);
         }
         else if (other.CompareTag("Exit"))         // проход ворот

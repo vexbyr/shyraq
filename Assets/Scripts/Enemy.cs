@@ -54,7 +54,7 @@ public class Enemy : Lightable
     public void TakeHit(int damage)
     {
         hp -= damage;
-        Fx.Spawn(sparksFx, transform.position);   // sparks from Lightable
+        SpawnSparks();   // from Lightable
         if (hp > 0)
         {
             playerSfx.Play(hitClips);

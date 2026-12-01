@@ -83,9 +83,12 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            if (!wasGrounded && airTopY - transform.position.y >= landingFxHeight)
+            float fallHeight = airTopY - transform.position.y;
+            if (!wasGrounded && fallHeight >= landingFxHeight)
             {
-                Fx.Spawn(landingFx, groundCheck.position);
+                GameObject dust = Fx.Spawn(landingFx, groundCheck.position);
+                // Higher fall = bigger dust: x1 at landingFxHeight, at most x2
+                if (dust != null) dust.transform.localScale = Vector3.one * Mathf.Min(fallHeight / landingFxHeight, 2f);
             }
             airTopY = transform.position.y;   // on the ground: start counting from here
         }
