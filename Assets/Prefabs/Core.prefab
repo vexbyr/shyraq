@@ -434,6 +434,7 @@ MonoBehaviour:
   normalSnapshot: {fileID: 24500006, guid: ca5b85cbe6f4c424e9f0d74f4ed2983f, type: 2}
   pausedSnapshot: {fileID: -3009903586473042078, guid: ca5b85cbe6f4c424e9f0d74f4ed2983f, type: 2}
   snapshotTime: 0.2
+  hitStop: {fileID: 4561858194736724414}
 --- !u!114 &7077253651749756382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3321,6 +3322,7 @@ GameObject:
   - component: {fileID: 4495854716017130112}
   - component: {fileID: 2578249947337604433}
   - component: {fileID: 7273687961898445380}
+  - component: {fileID: 4561858194736724414}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: GameController
@@ -3489,6 +3491,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SfxPlayer
   source: {fileID: 2578249947337604433}
+--- !u!114 &4561858194736724414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5776241587459250725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed513a333fa4d7847a4a41cb8cadfe7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStop
+  stopTime: 0.05
 --- !u!1 &6140638505308848467
 GameObject:
   m_ObjectHideFlags: 0
@@ -4768,6 +4783,7 @@ GameObject:
   - component: {fileID: 5414527314501247589}
   - component: {fileID: 2838722879227761155}
   - component: {fileID: 5293795110840252890}
+  - component: {fileID: 8391942390130886151}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4868,6 +4884,20 @@ MonoBehaviour:
   minX: 0
   maxX: 116
   minY: 3
+--- !u!114 &8391942390130886151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8643521962793928489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e6d01f0cd6becc49945a53af1420f30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+  strength: 0.2
+  duration: 0.2
 --- !u!1 &8776924406224736990
 GameObject:
   m_ObjectHideFlags: 0
@@ -5036,6 +5066,7 @@ MonoBehaviour:
   newBestText: {fileID: 7576482117841565411}
   nextButton: {fileID: 6140638505308848467}
   playerInput: {fileID: 7647854972270222015}
+  hitStop: {fileID: 4561858194736724414}
 --- !u!1 &9173650578011737757
 GameObject:
   m_ObjectHideFlags: 0

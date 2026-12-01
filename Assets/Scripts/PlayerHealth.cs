@@ -62,6 +62,8 @@ public class PlayerHealth : MonoBehaviour
 
         hp -= amount;
         UpdateHearts();
+        CameraShake.Shake();   // Aru hurt (or dead): strong event
+        HitStop.Play();
 
         if (hp <= 0)
         {
@@ -112,6 +114,7 @@ public class PlayerHealth : MonoBehaviour
         anim.SetBool("Aiming", false);    // иначе переход Any State → Aim выбьет Ару из анимации смерти
         sfx.PlayClip(deathClip);
         Fx.Spawn(deathFx, transform.position);
+        CameraShake.Shake();              // also when Aru falls down, not only from a hit
         anim.SetBool("Dead", true);       // Any State → Die, обратно не выходит (Dead больше не сбрасываем)
         Invoke(nameof(RestartLevel), deathClipLength);   // перезапуск, когда анимация смерти доиграет
     }

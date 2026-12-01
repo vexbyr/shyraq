@@ -14,23 +14,32 @@ public class CameraFollow : MonoBehaviour
     public float minY = -100f;                        // ниже не опускаемся, чтобы не показывать пустоту под землёй
 
     Camera cam;
+    CameraShake shake;                                // can be missing: then no shake
+    Vector3 followPosition;                           // where the camera is without the shake
 
     void Awake()
     {
         cam = GetComponent<Camera>();
+        shake = GetComponent<CameraShake>();
+        followPosition = transform.position;
     }
 
     // Сразу ставим камеру на место, чтобы в первом кадре не было видно пустоты за краем
     void Start()
     {
-        if (target != null) transform.position = Goal();
+        if (target != null) followPosition = Goal();
+        transform.position = followPosition;
     }
 
     // LateUpdate идёт после движения игрока, поэтому камера не дрожит
     void LateUpdate()
     {
         if (target == null) return;
-        transform.position = Vector3.Lerp(transform.position, Goal(), smooth * Time.deltaTime);
+        followPosition = Vector3.Lerp(followPosition, Goal(), smooth * Time.deltaTime);
+
+        // Shake on top of the following: the offset never gets into followPosition
+        if (shake != null) transform.position = followPosition + shake.Offset();
+        else transform.position = followPosition;
     }
 
     // Куда камере надо встать

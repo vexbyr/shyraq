@@ -62,6 +62,8 @@ public class Enemy : Lightable
         else
         {
             playerSfx.Play(dispelClips);
+            CameraShake.Shake();   // enemy defeated: strong event
+            HitStop.Play();
             if (drop != null) Instantiate(drop, transform.position, Quaternion.identity);   // добыча на месте врага
             Destroy(gameObject);
         }
