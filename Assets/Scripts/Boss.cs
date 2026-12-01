@@ -150,7 +150,7 @@ public class Boss : Lightable
 
         hp -= damage;
         hurtTimer = hurtFlashTime;         // кадр урона
-        SpawnSparks();   // from Lightable
+        ShowHit();   // from Lightable: sparks + flash
 
         if (phase == 1 && hp < stats.maxHP * stats.phase2HpFraction) phase = 2;   // меньше доли (по умолчанию половины) — фаза 2
 

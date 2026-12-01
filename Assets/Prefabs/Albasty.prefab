@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1763271556583769720}
   - component: {fileID: 9181491203452727359}
   - component: {fileID: 862637898374317658}
+  - component: {fileID: 438966964097621542}
   m_Layer: 0
   m_Name: Albasty
   m_TagString: Untagged
@@ -64,7 +65,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 7caca858383d7cb4c9ab0f64e72d7e55, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -312,6 +313,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SfxPlayer
   source: {fileID: 9181491203452727359}
+--- !u!114 &438966964097621542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5571962288381508241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e000b48cc7a8b68418ab56d3dd919655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.1
 --- !u!1 &7139429324842957473
 GameObject:
   m_ObjectHideFlags: 0

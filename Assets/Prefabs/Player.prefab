@@ -264,6 +264,7 @@ GameObject:
   - component: {fileID: 6285262005891856413}
   - component: {fileID: 6832909045481465060}
   - component: {fileID: 9105768297818156755}
+  - component: {fileID: 6067306876756629241}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -314,7 +315,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 7caca858383d7cb4c9ab0f64e72d7e55, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -529,6 +530,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 92553c31de1fba74f8a51d3ff49b8096, type: 3}
   deathClip: {fileID: 8300000, guid: c6315786bc835d243a0c5507bbbba45e, type: 3}
   deathFx: {fileID: 450747938865218714, guid: 38f65d924f728544ea6d15856e3bbd6a, type: 3}
+  hitFlash: {fileID: 6067306876756629241}
 --- !u!114 &1502266803640098139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -681,6 +683,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SfxPlayer
   source: {fileID: 6832909045481465060}
+--- !u!114 &6067306876756629241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9187346236902983370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e000b48cc7a8b68418ab56d3dd919655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 0.45, b: 0.45, a: 1}
+  flashTime: 0.1
 --- !u!1001 &3382092991975074853
 PrefabInstance:
   m_ObjectHideFlags: 0

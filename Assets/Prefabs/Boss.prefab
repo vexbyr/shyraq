@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 2856556475147795769}
   - component: {fileID: 3837192650135847637}
   - component: {fileID: 2780020415022336025}
+  - component: {fileID: 1172141876975311631}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -217,7 +218,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 7caca858383d7cb4c9ab0f64e72d7e55, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -467,3 +468,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SfxPlayer
   source: {fileID: 3837192650135847637}
+--- !u!114 &1172141876975311631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3695413182672613891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e000b48cc7a8b68418ab56d3dd919655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.1
