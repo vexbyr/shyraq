@@ -70,3 +70,25 @@ The level restarted after death with a fixed timer, and the death animation coul
 
 **2026-11-25**
 On death I heard two sounds at once: the death sound and the lose jingle. I replaced the death sound with my own voice recording and removed the separate lose jingle. In my game death restarts the level at once, so death and lose are the same moment and one sound is clearer. I also replaced the win sound with a simpler, shorter one, because the first version was too long.
+
+## Assignment 13 — Juice Pass
+
+**What I asked the agent to do.** First an on-screen FPS counter, so I could measure the game before any effects. Then particles on five events (light hit, star pickup, player death, landing dust, level win), a hit-flash shader in Shader Graph, screen shake and hit stop, a URP post-processing volume (bloom, color adjustments, vignette), and an Effects ON/OFF switch so I can record the same moment with and without effects.
+
+**Baseline.** Before any effects the game ran at 58–60 FPS on the Android Studio emulator, including the boss fight. I also set the target frame rate to 60, because Android limits Unity games to 30 FPS by default.
+
+**Where the agent was wrong, and what I changed**
+1. **Bloom did nothing.** The agent set the bloom threshold to 1.2, but sprites are never brighter than 1.0, so nothing glowed. We lowered the threshold to 0.9. We also lowered contrast from 12 to 6 and vignette from 0.2 to 0.15, because the corners became about 40% darker and the night looked too heavy.
+2. **Particles were wrong twice.** The first version was too small to see. The "brighter" version was too strong. I asked for something in the middle, closer to the first version: about half the particles (6–18 per effect), smaller size, shorter lifetime, lower alpha on additive particles. Bloom adds more glow later, so the base effect stays modest.
+3. **The pause menu was messy.** The agent put the Effects and FPS switches into the pause window wherever there was free space, so they hung under the title and touched the frame. I moved both switches to Settings and rebuilt the pause menu as one clean column: Continue, Restart, Settings, Menu.
+4. **Volume sliders looked broken.** The yellow bar was squeezed when the value changed, and then the handle did not match the end of the bar. I asked for a Filled image, so the bar is cut like the oil bar instead of squeezed, and for the fill and the handle to use the same track.
+5. **Hit flash.** It uses a MaterialPropertyBlock, so no new material is created on every hit. The flash lasts 0.1 s: white on enemies, red on the player. The player now starts blinking only after a 0.1 s pause, otherwise the red flash would never be visible.
+
+**Safety decisions**
+- Hit stop is 0.05 s and returns using real time. I tested hit stop followed by pause, and hit stop followed by player death and restart: time scale always returned to 1. A second hit stop cannot start while one is active.
+- Win particles on Levels 1–2 start when the gate opens, not when the player enters it, because the results screen stops time and the particles would freeze.
+- Effects OFF disables everything: particles, fireflies, hit flash, shake, hit stop and the post-processing volume.
+
+**Measurements.** The FPS screenshot and the Profiler capture were taken on the Android Studio emulator (Pixel 8), because I do not have a suitable Android phone for these criteria. With all effects on, the emulator shows about 39–58 FPS, above the 30 FPS target. The emulator runs on a PC, so these numbers show the load of the effects, not real phone speed. In the Profiler, GC allocation per frame is only 32 B.
+
+**Not checked yet.** I have not confirmed by eye that the boss flash and shake look right, that the Bura wind-up and the boss rope stay readable with bloom, and that the landing dust is visible enough.
