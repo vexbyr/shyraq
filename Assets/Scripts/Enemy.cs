@@ -54,6 +54,7 @@ public class Enemy : Lightable
     public void TakeHit(int damage)
     {
         hp -= damage;
+        ShowHit();   // from Lightable: sparks + flash
         if (hp > 0)
         {
             playerSfx.Play(hitClips);
@@ -61,6 +62,8 @@ public class Enemy : Lightable
         else
         {
             playerSfx.Play(dispelClips);
+            CameraShake.Shake();   // enemy defeated: strong event
+            HitStop.Play();
             if (drop != null) Instantiate(drop, transform.position, Quaternion.identity);   // добыча на месте врага
             Destroy(gameObject);
         }

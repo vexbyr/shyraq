@@ -6,6 +6,7 @@ public class PlayerPickups : MonoBehaviour
     [SerializeField] SfxPlayer sfx;
     [SerializeField] AudioClip[] starClips;
     [SerializeField] AudioClip[] oilClips;
+    [SerializeField] GameObject starFx;           // golden sparks when a star is picked up
 
     Lantern lantern;
     LevelManager levelManager;                    // находим один раз в Start по тегу GameController
@@ -26,6 +27,7 @@ public class PlayerPickups : MonoBehaviour
         {
             levelManager.AddStar();
             sfx.Play(starClips);
+            Fx.Spawn(starFx, other.bounds.center);   // middle of the star, not its pivot at the bottom
             Destroy(other.gameObject);
         }
         else if (other.CompareTag("Exit"))         // проход ворот

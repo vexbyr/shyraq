@@ -12,10 +12,12 @@ public class LevelResults : MonoBehaviour
     [SerializeField] GameObject newBestText;   // надпись «New best!»
     [SerializeField] GameObject nextButton;    // прячем, если следующего уровня нет
     [SerializeField] PlayerInput playerInput;
+    [SerializeField] HitStop hitStop;          // results in the middle of a hit stop: the stop must not give time back
 
     public void Show(int stars, int starsTotal, float timeSeconds, int score, bool newBest)
     {
         gameObject.SetActive(true);
+        hitStop.Cancel();
         Time.timeScale = 0f;
         playerInput.DeactivateInput();
 

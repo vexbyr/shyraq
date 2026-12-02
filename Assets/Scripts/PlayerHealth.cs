@@ -25,6 +25,10 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] AudioClip[] hitClips;
     [SerializeField] AudioClip deathClip;      // мемный bruh (death_bruh), играет без изменения высоты
 
+    [Header("Effects")]
+    [SerializeField] GameObject deathFx;       // short burst of warm particles
+    [SerializeField] HitFlash hitFlash;        // reddish flash of the sprite when hurt
+
     int hp;
     bool invincible;
     bool dead;                            // уже умерла — ждём перезапуска
@@ -58,6 +62,8 @@ public class PlayerHealth : MonoBehaviour
 
         hp -= amount;
         UpdateHearts();
+        CameraShake.Shake();   // Aru hurt (or dead): strong event
+        HitStop.Play();
 
         if (hp <= 0)
         {
@@ -66,19 +72,21 @@ public class PlayerHealth : MonoBehaviour
         }
 
         sfx.Play(hitClips);
+        hitFlash.Flash();
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, stats.hurtBounce);   // подпрыгивает от удара
         anim.SetTrigger("Hurt");                                     // кадр «больно» (Trigger срабатывает один раз)
         StartCoroutine(Blink());
     }
 
     // Корутина: мигаем спрайтом каждые 0,1 сек (шаг мигания — вид, не баланс), пока идёт неуязвимость
+    // First wait, then hide: the first 0.1 s Aru stays visible, so the red flash can be seen
     IEnumerator Blink()
     {
         invincible = true;
         for (float t = 0f; t < stats.invincibleTime; t += 0.1f)
         {
-            sr.enabled = !sr.enabled;
             yield return new WaitForSeconds(0.1f);
+            sr.enabled = !sr.enabled;
         }
         sr.enabled = true;
         invincible = false;
@@ -105,6 +113,8 @@ public class PlayerHealth : MonoBehaviour
         lantern.beam.SetActive(false);
         anim.SetBool("Aiming", false);    // иначе переход Any State → Aim выбьет Ару из анимации смерти
         sfx.PlayClip(deathClip);
+        Fx.Spawn(deathFx, transform.position);
+        CameraShake.Shake();              // also when Aru falls down, not only from a hit
         anim.SetBool("Dead", true);       // Any State → Die, обратно не выходит (Dead больше не сбрасываем)
         Invoke(nameof(RestartLevel), deathClipLength);   // перезапуск, когда анимация смерти доиграет
     }

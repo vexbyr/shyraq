@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8351142116540426350}
   - component: {fileID: 1975224703453302649}
   - component: {fileID: 5362225580827165626}
+  - component: {fileID: 4747989044284088642}
   m_Layer: 0
   m_Name: Spirit
   m_TagString: Untagged
@@ -61,7 +62,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 7caca858383d7cb4c9ab0f64e72d7e55, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -170,6 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0e459088734e3e47b496f802d308e8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spirit
+  sparksFx: {fileID: 1453091660463940985, guid: 86d8c54c09d841840a7484a0e58e5dc1, type: 3}
   drop: {fileID: 0}
   sfx: {fileID: 0}
   windUpClips: []
@@ -182,3 +184,17 @@ MonoBehaviour:
   distance: 4
   normalSprite: {fileID: 21300000, guid: bb5eaa0107b945359589b2b04d44d2bb, type: 3}
   frozenSprite: {fileID: 21300000, guid: de43a9260d2746a89d36cb4e44b70c7b, type: 3}
+--- !u!114 &4747989044284088642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682978683519717123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e000b48cc7a8b68418ab56d3dd919655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.1

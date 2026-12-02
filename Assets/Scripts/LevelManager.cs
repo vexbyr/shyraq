@@ -20,6 +20,9 @@ public class LevelManager : MonoBehaviour
     [SerializeField] SfxPlayer sfx;
     [SerializeField] AudioClip[] winClips;
 
+    [Header("Effects")]
+    [SerializeField] GameObject winFx;     // trail of sparks going up: the stars return to the sky
+
     int starsTotal;
     int starsCollected;
     bool finished;                         // уровень уже пройден — ворота второй раз не срабатывают
@@ -44,16 +47,19 @@ public class LevelManager : MonoBehaviour
         if (starsCollected >= starsTotal && gate != null)
         {
             gate.Open();                   // все звёзды собраны — ворота открываются
+            Fx.Spawn(winFx, gate.transform.position);
             StartCoroutine(BrightenSky());
         }
     }
 
     // Босс побеждён: небо светлеет, звёзды возвращаются на небо, потом сцена Win
-    public void BossDefeated()
+    // bossPosition — where the boss was beaten: the trail of sparks starts there
+    public void BossDefeated(Vector3 bossPosition)
     {
         float time = Time.timeSinceLevelLoad;
         SaveResult(time, CalculateScore(time));
         sfx.Play(winClips);
+        Fx.Spawn(winFx, bossPosition);
         StartCoroutine(Finale());
     }
 

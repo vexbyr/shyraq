@@ -165,3 +165,50 @@
 
 
 Checked by hand: sound events on the phone (jump, pickup, hit, enemy wind-up, death, UI click, win); music crossfade menu to level; ears test; pause snapshot; volume sliders saved after a full app restart; death animation and level restart.
+
+Задание 13 — Juice Pass (ветка feature/juice, 29.11–01.12.2026)
+
+Что я просил у ИИ
+- Частицы на 5 событий + светлячки у фонаря, через одну функцию Fx.Spawn; потом настроить яркость (2б) и сбалансировать (середина, ближе к первой версии).
+- Shader Graph вспышки при попадании (MaterialPropertyBlock), тряску камеры, hit stop, пост-процессинг (Bloom, Color Adjustments, Vignette), переключатель Effects ON/OFF рядом с FPS, APK с Profiler, схему скриптов и заметки для видео и защиты.
+
+Что сделал ИИ
+- Коммиты: cf57568, c428503, af0e5f3 (частицы), 995c3ad Balance particle intensity, ae50aef Add hit flash shader, 0a38385 Add screen shake and hit stop, 3f05180 Add post-processing volume, 95f04ed Add effects toggle.
+- Новые скрипты: Fx, HitFlash, CameraShake, HitStop, EffectsToggle, EffectsSwitch. Изменены: Lightable, Enemy, Boss, PlayerHealth (мигание теперь начинается с паузы 0,1 с, чтобы была видна красная вспышка), PlayerController, PlayerPickups, LevelManager, CameraFollow, PauseMenu, LevelResults, SaveData (effectsOn).
+- Shader Graph HitFlash собран из шаблона URP «2D Sprite Lit» + узел Lerp; материал на всех врагах, боссе и Ай.
+- Volume в Core.prefab, профиль PostFX_Night; на камеру добавлен компонент URP-камеры с Post Processing.
+- APK KOK_builds/Shyraq_a13.apk (Development + Autoconnect Profiler); изменения настроек от сборки откатил.
+- Заметки в KOK_notes: script_map_a13.png, a13_video_script.md, a13_decisions_facts.md, a13_defense.md.
+
+Проверено скриптом агента в Play через MCP
+- Все 6 эффектов появляются, после уровня нет лишних объектов, частиц на эффект 6–18.
+- Вспышка: враг белый и Ай красная на 0,1 с, потом _FlashAmount снова 0; спрайты с новым материалом выглядят как раньше.
+- Hit stop → пауза → продолжить: timeScale 1. Hit stop → смерть Ай → перезапуск: timeScale 1. Hit stop → экран итогов: время стоит. Повторный hit stop не накладывается.
+- Тряска возвращает камеру точно на место следования.
+- Effects OFF: Fx.Spawn ничего не создаёт, нет вспышки, тряски и hit stop, Volume weight 0. ON: всё снова работает.
+
+Проверено руками
+- На эмуляторе Android Studio (Pixel 8) проверены: FPS-счётчик и его переключатель, частицы, переключатель Effects, ползунки громкости, Profiler подключён к эмулятору.
+- Не проверено руками: вспышка и тряска на боссе, читаемость замаха Буры и аркана босса с bloom, видимость пыли при приземлении.
+
+Где ИИ ошибся и что поправлено
+- Bloom с порогом 1.2 ничего не подсвечивал (спрайты не ярче 1.0) → порог 0.9. Контраст 12 и виньетка 0.2 слишком темнили ночь → 6 и 0.15.
+- Переключатель Effects в паузе сначала наезжал на кнопку Continue → перенесён в верхний левый угол окна.
+- В версии 2б частиц было слишком много → сбалансировано (шаг A).
+
+Пауза и настройки — редизайн (02.12.2026, коммит "Redesign pause menu")
+- Просил: окно паузы одной колонкой (PAUSE, Continue, Restart, Settings, Menu), иконка слева + текст, кнопки одинаковые, равные отступы, без Effects/FPS в паузе; Back на Android в паузе = Continue; в настройках Effects и "Show FPS" в строку под слайдерами, Back последним.
+- ИИ сделал: в Core.prefab окно паузы на VerticalLayoutGroup + ContentSizeFitter (поля 80, отступ 32, кнопки 560x140 на фоне Panel_Pause, старые спрайты Btn_* стали иконками); Continue выделен золотым текстом. Тогглы из паузы удалены. PauseMenu.Update: Escape (= Back) закрывает настройки, если открыты, иначе Resume. SettingsPanel.prefab: окно 960x800, тогглы 300x80 в строку, Back внизу. Рамки окон тоньше (Pixels Per Unit Multiplier 1.5 у окон, 3 у кнопок), иначе толстая рамка спрайта PPU 32 почти касалась кнопок.
+- Проверено агентом в Device Simulator (iOS Classic 1334x750 и iOS Notch Device 2532x1170): окно внутри safe area, Back: настройки → закрыть, пауза → timeScale 1.
+
+HUD и ползунки громкости — косметика (02.12.2026, коммит "Polish HUD and volume sliders")
+- Просил: ползунки как шкала масла (обрезка, не сжатие), ровный HUD, читаемые подсказки.
+- ИИ сделал: у Fill ползунков Image Type = Filled / Horizontal / Left (Unity Slider тогда меняет fillAmount, спрайт не сжимается); дорожка и Fill 372x36 (ровно 3x спрайта 124x12), левые края совпадают; шарик 96x96, Handle Slide Area сужена на 48 с каждой стороны, шарик не выходит за дорожку на 0% и 100%. HUD: рамка шкалы масла 3x -> 2x (320x64), сердечки/шкала/звезда на одной левой линии (x=40), отступы 24 px между видимыми краями. Подсказки (17 штук в Level1-3): материал "LiberationSans SDF - Hint Outline" (тёмная обводка, Face Dilate), альфа 1, ширина 7 с переносом строк.
+- Нашёл: под сердечками нет подложек, теней и вторых Image (только RectTransform, CanvasRenderer, Image). Шрифт у счёта звёзд тот же LiberationSans SDF, что у кнопок и заголовков; пиксельного TMP-шрифта в проекте нет.
+- Проверено агентом в Device Simulator 1334x750: ползунок на 0/25/50/100% (размер дорожки и Fill не меняется, шарик внутри дорожки), HUD уровня 1, подсказка с переносом.
+
+Выравнивание шарика ползунка (02.12.2026, коммит "Fix slider handle alignment")
+- Проблема: у Fill Area и Handle Slide Area были разные отступы (0 и 48), шарик и край жёлтой шкалы проходили разное расстояние.
+- ИИ сделал: у обоих ползунков Fill Area и Handle Slide Area теперь с одинаковыми отступами по X (48 слева и справа), то есть одна и та же дорожка короче Background на радиус шарика. Fill остаётся Filled / Horizontal / Left и растянут на весь Fill Area.
+- Побочный эффект: спрайт шкалы растянут на 276 px вместо 372, поэтому засечки жёлтой шкалы стоят чуть иначе, чем засечки тёмной дорожки.
+- Проверено агентом: на 0, 1, 25, 50, 75, 100 % у Music и SFX край жёлтой шкалы и центр шарика совпадают (разница 0.000 px), шарик внутри Background. Скриншоты в Device Simulator 1334x750.

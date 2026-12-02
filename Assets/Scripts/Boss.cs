@@ -150,12 +150,15 @@ public class Boss : Lightable
 
         hp -= damage;
         hurtTimer = hurtFlashTime;         // кадр урона
+        ShowHit();   // from Lightable: sparks + flash
+        CameraShake.Shake();   // every hit on the boss is a strong event
+        HitStop.Play();
 
         if (phase == 1 && hp < stats.maxHP * stats.phase2HpFraction) phase = 2;   // меньше доли (по умолчанию половины) — фаза 2
 
         if (hp <= 0)
         {
-            levelManager.BossDefeated();
+            levelManager.BossDefeated(transform.position);
             gameObject.SetActive(false);   // босс исчезает
         }
         return true;
