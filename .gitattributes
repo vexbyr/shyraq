@@ -6,3 +6,6 @@
 *.cs text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
+# Third-party plugin files (keep the repository language C#)
+Assets/GoogleMobileAds/** linguist-vendored
+Assets/Plugins/** linguist-vendored
