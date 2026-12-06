@@ -497,6 +497,7 @@ GameObject:
   - component: {fileID: 184289622}
   - component: {fileID: 184289624}
   - component: {fileID: 184289623}
+  - component: {fileID: 184289625}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -667,6 +668,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &184289625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184289621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l2_above
 --- !u!1 &219154102
 GameObject:
   m_ObjectHideFlags: 0
@@ -1086,6 +1100,7 @@ GameObject:
   - component: {fileID: 443215441}
   - component: {fileID: 443215443}
   - component: {fileID: 443215442}
+  - component: {fileID: 443215444}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -1256,6 +1271,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &443215444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443215440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l2_title
 --- !u!1001 &461020974
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1357,6 +1385,7 @@ GameObject:
   - component: {fileID: 514045653}
   - component: {fileID: 514045655}
   - component: {fileID: 514045654}
+  - component: {fileID: 514045656}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -1527,6 +1556,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &514045656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514045652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l2_mazar
 --- !u!1001 &531650300
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1888,6 +1930,7 @@ GameObject:
   - component: {fileID: 724055681}
   - component: {fileID: 724055683}
   - component: {fileID: 724055682}
+  - component: {fileID: 724055684}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -2058,6 +2101,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &724055684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724055680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l2_stones
 --- !u!1001 &791697951
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3313,6 +3369,7 @@ GameObject:
   - component: {fileID: 1880902374}
   - component: {fileID: 1880902376}
   - component: {fileID: 1880902375}
+  - component: {fileID: 1880902377}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -3483,6 +3540,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1880902377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1880902373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l2_fly
 --- !u!1 &1939929604
 GameObject:
   m_ObjectHideFlags: 0

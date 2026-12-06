@@ -21,7 +21,9 @@ public class LevelResults : MonoBehaviour
         Time.timeScale = 0f;
         playerInput.DeactivateInput();
 
-        statsText.text = "Stars " + stars + " / " + starsTotal + "\nTime " + FormatTime(timeSeconds) + "\nScore " + score;
+        statsText.text = Loc.Get("results.stars") + " " + stars + " / " + starsTotal
+            + "\n" + Loc.Get("results.time") + " " + FormatTime(timeSeconds)
+            + "\n" + Loc.Get("results.score") + " " + score;
         newBestText.SetActive(newBest);
         nextButton.SetActive(GameSession.CurrentLevel.nextLevel != null);
     }

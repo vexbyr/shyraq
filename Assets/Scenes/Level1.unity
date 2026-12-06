@@ -330,6 +330,7 @@ GameObject:
   - component: {fileID: 483942936}
   - component: {fileID: 483942938}
   - component: {fileID: 483942937}
+  - component: {fileID: 483942939}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -500,6 +501,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &483942939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483942935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.aim
 --- !u!1001 &569774415
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -797,6 +811,7 @@ GameObject:
   - component: {fileID: 805610642}
   - component: {fileID: 805610644}
   - component: {fileID: 805610643}
+  - component: {fileID: 805610645}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -967,6 +982,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &805610645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805610641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.light_hold
 --- !u!1 &885764019
 GameObject:
   m_ObjectHideFlags: 0
@@ -978,6 +1006,7 @@ GameObject:
   - component: {fileID: 885764020}
   - component: {fileID: 885764022}
   - component: {fileID: 885764021}
+  - component: {fileID: 885764023}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -1150,6 +1179,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &885764023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885764019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.light_paths
 --- !u!1 &966649655
 GameObject:
   m_ObjectHideFlags: 0
@@ -1161,6 +1203,7 @@ GameObject:
   - component: {fileID: 966649656}
   - component: {fileID: 966649658}
   - component: {fileID: 966649657}
+  - component: {fileID: 966649659}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -1331,6 +1374,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &966649659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 966649655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.double_jump
 --- !u!1001 &1050035261
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1662,6 +1718,7 @@ GameObject:
   - component: {fileID: 1173845798}
   - component: {fileID: 1173845800}
   - component: {fileID: 1173845799}
+  - component: {fileID: 1173845801}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -1832,6 +1889,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1173845801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173845797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.walk
 --- !u!1001 &1208029973
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1941,6 +2011,7 @@ GameObject:
   - component: {fileID: 1354920321}
   - component: {fileID: 1354920323}
   - component: {fileID: 1354920322}
+  - component: {fileID: 1354920324}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -2111,6 +2182,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1354920324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354920320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.jump
 --- !u!1 &1378067898
 GameObject:
   m_ObjectHideFlags: 0
@@ -2711,6 +2795,7 @@ GameObject:
   - component: {fileID: 1543592762}
   - component: {fileID: 1543592764}
   - component: {fileID: 1543592763}
+  - component: {fileID: 1543592765}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -2881,6 +2966,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1543592765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1543592761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.spirits
 --- !u!1 &1643824086
 GameObject:
   m_ObjectHideFlags: 0
@@ -2933,6 +3031,7 @@ GameObject:
   - component: {fileID: 1706835694}
   - component: {fileID: 1706835696}
   - component: {fileID: 1706835695}
+  - component: {fileID: 1706835697}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -3103,6 +3202,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1706835697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706835693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.collect
 --- !u!1 &1711991099
 GameObject:
   m_ObjectHideFlags: 0
@@ -3114,6 +3226,7 @@ GameObject:
   - component: {fileID: 1711991100}
   - component: {fileID: 1711991102}
   - component: {fileID: 1711991101}
+  - component: {fileID: 1711991103}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -3284,6 +3397,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1711991103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1711991099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.gap
 --- !u!1 &1946488209
 GameObject:
   m_ObjectHideFlags: 0
