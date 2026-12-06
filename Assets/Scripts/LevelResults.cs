@@ -35,17 +35,31 @@ public class LevelResults : MonoBehaviour
         return (total / 60) + ":" + (total % 60).ToString("00");
     }
 
+    // Между уровнями (после экрана итогов) может показаться реклама: AdsManager сам решает, можно ли.
+    // Реклама не нужна, не готова или закрылась — выполняется то, что в скобках: загрузка сцены.
     public void NextLevel()
     {
-        Time.timeScale = 1f;
-        GameSession.CurrentLevel = GameSession.CurrentLevel.nextLevel;
-        SceneManager.LoadScene(GameSession.CurrentLevel.sceneName);
+        RunAfterAd(() =>
+        {
+            Time.timeScale = 1f;
+            GameSession.CurrentLevel = GameSession.CurrentLevel.nextLevel;
+            SceneManager.LoadScene(GameSession.CurrentLevel.sceneName);
+        });
     }
 
     public void ToLevelSelect()
     {
-        Time.timeScale = 1f;
-        GameSession.OpenLevelSelect = true;
-        SceneManager.LoadScene("MainMenu");
+        RunAfterAd(() =>
+        {
+            Time.timeScale = 1f;
+            GameSession.OpenLevelSelect = true;
+            SceneManager.LoadScene("MainMenu");
+        });
+    }
+
+    void RunAfterAd(System.Action next)
+    {
+        if (AdsManager.Instance != null) AdsManager.Instance.ShowInterstitialThen(next);
+        else next();   // уровень запущен из редактора без меню — рекламы нет
     }
 }
