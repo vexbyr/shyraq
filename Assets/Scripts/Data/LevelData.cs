@@ -13,6 +13,8 @@ public class LevelData : ScriptableObject
     [Min(1)] public int levelNumber = 1;
     [Tooltip("Название в меню")]
     public string displayName = "Dala";
+    [Tooltip("Ключ названия в таблице строк (Strings): так название переводится на три языка")]
+    public string nameKey = "level.1";
     [Tooltip("Имя сцены (должна быть в Build Settings)")]
     public string sceneName = "Level1";
     [Tooltip("Следующий уровень. Пусто — это последний уровень (босс)")]
