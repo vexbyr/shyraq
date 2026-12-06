@@ -16,6 +16,7 @@ public class SettingsPanel : MonoBehaviour
     [SerializeField] AudioMixer mixer;
     // Что спрятать, пока открыты настройки. В главном меню — логотип и кнопки, в паузе — пусто.
     [SerializeField] GameObject hideWhileOpen;
+    [SerializeField] string privacyUrl = "https://vexbyr.github.io/shyraq-privacy/";   // страница политики конфиденциальности
 
     // Язык сменили, пока окно открыто: подписи с процентами собираются в коде, перерисовываем их
     void OnEnable()
@@ -65,6 +66,12 @@ public class SettingsPanel : MonoBehaviour
         SaveSystem.Current.sfxVolume = value;
         AudioVolume.Apply(SaveSystem.Current, mixer);
         UpdateLabels();
+    }
+
+    // Кнопка Privacy policy: открывает страницу в браузере телефона
+    public void OpenPrivacyPolicy()
+    {
+        Application.OpenURL(privacyUrl);
     }
 
     // Ползунок отпустили (EventTrigger → PointerUp)
