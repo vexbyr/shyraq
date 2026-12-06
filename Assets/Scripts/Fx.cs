@@ -1,14 +1,16 @@
 using UnityEngine;
 
-// One place that creates every particle effect in the game.
-// The effect prefab removes itself when it finishes (ParticleSystem Stop Action = Destroy).
+// One place that starts every particle effect in the game.
+// The effects come from FxPool (on the GameController object) and go back to it when they finish.
 public static class Fx
 {
-    // Returns the new effect, or null if there is no effect to show
+    // Returns the effect, or null if there is no effect to show
     public static GameObject Spawn(GameObject prefab, Vector3 position)
     {
         if (prefab == null) return null;   // no effect assigned in the Inspector: just skip it
         if (!SaveSystem.Current.effectsOn) return null;   // "Effects" toggle is off
-        return Object.Instantiate(prefab, position, Quaternion.identity);
+        GameObject manager = GameObject.FindWithTag("GameController");
+        if (manager == null) return null;   // not a level scene
+        return manager.GetComponent<FxPool>().Spawn(prefab, position);
     }
 }

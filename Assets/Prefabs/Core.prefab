@@ -3582,6 +3582,7 @@ GameObject:
   - component: {fileID: 2578249947337604433}
   - component: {fileID: 7273687961898445380}
   - component: {fileID: 4561858194736724414}
+  - component: {fileID: 7283438654890939233}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: GameController
@@ -3763,6 +3764,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitStop
   stopTime: 0.05
+--- !u!114 &7283438654890939233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5776241587459250725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4420d12d7659127469b324b44cb61816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FxPool
+  prewarmPrefabs:
+  - {fileID: 1453091660463940985, guid: 86d8c54c09d841840a7484a0e58e5dc1, type: 3}
+  - {fileID: 7770719073358617085, guid: 7d2a9d6405369ac48a76d4d86bae5946, type: 3}
+  - {fileID: 2495438359727237758, guid: b32eac72f0a02d149878a3f8de8efc95, type: 3}
+  startSize: 3
+  maxSize: 10
 --- !u!1 &6140638505308848467
 GameObject:
   m_ObjectHideFlags: 0
