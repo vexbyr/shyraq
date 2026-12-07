@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.Pool;
 
 // Фонарь Ару: луч (удержание LIGHT), Жарқыл (FIRE), масло.
 // Максимум и расход масла, цена и пауза Жарқыла — в ассете Player_Stats.
@@ -16,6 +17,10 @@ public class Lantern : MonoBehaviour
     [Header("Баланс (масло, Жарқыл)")]
     [SerializeField] PlayerStats stats;
 
+    [Header("Пул Жарқыла")]
+    [SerializeField] int flashPoolStart = 6;    // сколько снарядов создать в начале уровня
+    [SerializeField] int flashPoolMax = 20;     // больше стольких в пуле не храним
+
     [Header("Звук")]
     [SerializeField] SfxPlayer sfx;
     [SerializeField] AudioClip[] beamOnClips;   // луч включился
@@ -29,6 +34,7 @@ public class Lantern : MonoBehaviour
     Vector2 aim;                     // направление стика
     bool lightHeld;                  // держим ли кнопку LIGHT
     bool beamWasOn;                  // горел ли луч в прошлом кадре (звук — только в момент включения)
+    ObjectPool<Flash> flashPool;     // поле, не static: пропадает вместе со сценой, как и сами снаряды
 
     void Awake()
     {
@@ -41,6 +47,47 @@ public class Lantern : MonoBehaviour
             return;
         }
         beam.SetActive(false);
+
+        flashPool = new ObjectPool<Flash>(
+            createFunc: CreateFlash,
+            actionOnGet: OnGetFlash,
+            actionOnRelease: OnReleaseFlash,
+            actionOnDestroy: OnDestroyFlash,
+            defaultCapacity: flashPoolStart,
+            maxSize: flashPoolMax);
+    }
+
+    // Заранее создаём снаряды: берём их из пула и сразу возвращаем
+    void Start()
+    {
+        Flash[] first = new Flash[flashPoolStart];
+        for (int i = 0; i < first.Length; i++) first[i] = flashPool.Get();
+        for (int i = 0; i < first.Length; i++) flashPool.Release(first[i]);
+    }
+
+    // Пул пуст — создаём новый снаряд (выключенным)
+    Flash CreateFlash()
+    {
+        Flash flash = Instantiate(flashPrefab).GetComponent<Flash>();
+        flash.SetPool(flashPool);
+        flash.gameObject.SetActive(false);
+        return flash;
+    }
+
+    void OnGetFlash(Flash flash)
+    {
+        flash.gameObject.SetActive(true);
+    }
+
+    void OnReleaseFlash(Flash flash)
+    {
+        flash.gameObject.SetActive(false);
+    }
+
+    // Вызывается для лишних снарядов сверх flashPoolMax
+    void OnDestroyFlash(Flash flash)
+    {
+        Destroy(flash.gameObject);
     }
 
     void OnMove(InputValue value)
@@ -61,7 +108,7 @@ public class Lantern : MonoBehaviour
         if (Time.time < nextFlashTime) return;           // пауза после прошлого выстрела ещё идёт
         oil -= stats.flashOilCost;
         nextFlashTime = Time.time + stats.flashCooldown;
-        Instantiate(flashPrefab, lanternPoint.position, lanternPoint.rotation);
+        flashPool.Get().Launch(lanternPoint.position, lanternPoint.rotation);
         sfx.Play(flashClips);
     }
 
