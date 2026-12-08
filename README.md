@@ -61,7 +61,7 @@
 
 ### Файл save.json
 Сохранение — JSON-файл (`JsonUtility`) в `Application.persistentDataPath`:
-- Windows (редактор): `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Shyraq\save.json`
+- Windows (редактор): `%USERPROFILE%\AppData\LocalLow\vexbyr\Shyraq\save.json` (до A14 папка называлась `DefaultCompany`: после смены Company Name на `vexbyr` редактор читает новую папку, старый файл можно скопировать вручную)
 - Android: `/storage/emulated/0/Android/data/com.vexbyr.shyraq/files/save.json`
 
 ```json
@@ -73,7 +73,10 @@
     ],
     "totalBestScore": 1100,
     "musicVolume": 0.8,
-    "sfxVolume": 0.8
+    "sfxVolume": 0.8,
+    "showFps": false,
+    "effectsOn": true,
+    "language": "ru"
 }
 ```
 
@@ -83,6 +86,7 @@
 | `unlockedLevels` | Открытые уровни. Уровень 1 открыт всегда |
 | `levelRecords` | Лучший результат каждого пройденного уровня: звёзды, очки, время в секундах |
 | `totalBestScore` | Сумма лучших очков (при загрузке пересчитывается) |
+| `language` | Язык: `kk`, `ru` или `en`. Нет поля (старый файл) или язык незнакомый — по умолчанию `ru`, если язык системы русский, иначе `en` |
 | `musicVolume`, `sfxVolume` | Громкость 0..1. Пока звука в игре нет, обе применяются через `AudioListener.volume` (среднее двух). Раздельная громкость через AudioMixer появится в A12 |
 
 Новая игра (значения по умолчанию задаются в одном месте — конструкторе `SaveData`): открыт только уровень 1, рекордов нет, громкость 0,8.
@@ -104,11 +108,58 @@
 ### Меню
 - **Play** открывает выбор уровня. Открытые уровни показывают лучшие звёзды и очки. Закрытые кнопки тусклые, не нажимаются и подписаны «Locked».
 - В конце уровня показывается экран итогов: звёзды, время, очки, «New best!» при новом рекорде, кнопки **Next level** и **Level select**. После босса — экран Win, как раньше.
-- **Settings** (главное меню справа вверху и окно паузы) — ползунки Music и SFX.
+- **Settings** (главное меню и окно паузы) — ползунки музыки и звуков, три кнопки языка (ҚАЗ / РУС / ENG), «Эффекты», «Счётчик FPS» и кнопка «Политика конфиденциальности».
 
 ### Как сбросить прогресс
 - В игре: Play → **Reset Progress** → «Reset all progress? Settings are kept.» → **Yes**. Открытые уровни и рекорды сбрасываются, громкость остаётся.
 - В редакторе: меню **Shyraq → Delete Save File** удаляет `save.json`, **Shyraq → Open Save Folder** открывает папку сохранения.
+
+## Localization
+Игра на трёх языках: казахский, русский, английский. Язык выбирается в Settings (кнопки ҚАЗ / РУС / ENG), меняется сразу и хранится в `save.json` (поле `language`).
+
+Как устроено (без пакета Unity Localization):
+- `Assets/Resources/Strings.asset` — таблица строк (`LocalizationTable`): ключ → kk, ru, en. Открыть в Inspector и править.
+- `Loc` — статический класс: `Loc.Get("ключ")`, `Loc.Format("ключ", число)`, `Loc.SetLanguage("kk")`, событие `Loc.Changed`.
+- `LocalizedText` — вешается на любой TMP-текст, в `key` пишется ключ. Текст сам обновляется при смене языка.
+- Тексты, собранные в коде (очки, время, подписи кнопок уровней), берут строки через `Loc.Get`.
+- Шрифт: LiberationSans (SIL OFL). TMP-атлас `LiberationSans SDF` пересобран: латиница, кириллица U+0400–04FF (в ней казахские ә ғ қ ң ө ұ ү һ і), цифры и знаки, 456 символов, 2048x2048.
+
+Как добавить строку: 1) открыть `Strings.asset`, в списке Entries добавить элемент, заполнить key, kk, ru, en; 2) на TMP-тексте добавить компонент `LocalizedText` и вписать ключ (или в коде вызвать `Loc.Get`). Все строки таблицей: `KOK_notes/a14_translations.md`.
+
+## Ads
+Реклама Google AdMob, плагин Google Mobile Ads for Unity 11.7.0 (официальный релиз `googleads/googleads-mobile-unity`). В проекте **только тестовые ID Google** ([developers.google.com/admob/unity/test-ads](https://developers.google.com/admob/unity/test-ads)); реальных ID нет.
+
+| Что | Тестовый ID |
+|---|---|
+| App ID (Android), в Assets → Google Mobile Ads → Settings | `ca-app-pub-3940256099942544~3347511713` |
+| Banner | `ca-app-pub-3940256099942544/6300978111` |
+| Interstitial | `ca-app-pub-3940256099942544/1033173712` |
+| Rewarded | `ca-app-pub-3940256099942544/5224354917` |
+
+ID блоков и числа лежат в одном месте: `Assets/Data/AdSettings.asset`. `AdsManager` — один объект на игру (стоит в MainMenu, живёт между сценами), события рекламы приходят в главном потоке (`MobileAds.RaiseAdEventsOnUnityMainThread = true`).
+
+Правила показа:
+- **Banner** — только в главном меню (и в выборе уровня, и в настройках из меню), внизу. Кнопки поднимаются над ним (`SafeArea` учитывает высоту баннера). На уровнях, в паузе и на итогах баннера нет.
+- **Interstitial** — только между уровнями: на экране итогов при нажатии Next level или Level select. Не чаще раза в 180 секунд (`interstitialCooldownSeconds`). Не после смерти и не во время игры. Реклама не загрузилась или закрылась — игра идёт дальше.
+- **Rewarded** — кнопка «Реклама: +50 масла» в окне паузы, один раз за прохождение уровня (до перезапуска уровня). Масло выдаётся только в колбэке «награда заслужена», не при закрытии рекламы. Рекламы нет — кнопка неактивна и подписана «Реклама загружается…».
+- На время показа игра на паузе (`timeScale = 0`) и звук выключен (`AudioListener.pause`); после рекламы всё возвращается.
+
+Android-зависимости (play-services-ads и др.) прописаны в `Assets/Plugins/Android/mainTemplate.gradle` (Custom Main Gradle Template) и `gradleTemplate.properties`, поэтому `.aar` и `.jar` из Maven в репозиторий не попадают. В репозитории только собственный `googlemobileads-unity.aar` плагина. Папки плагина помечены в `.gitattributes` как `linguist-vendored`. Пакет External Dependency Manager плагин ставит в `Packages/manifest.json` на компьютере (этот файл у меня локальный и в репозиторий не идёт).
+
+Политика конфиденциальности: https://vexbyr.github.io/shyraq-privacy/ (кнопка в Settings открывает её).
+
+## Build
+- Android, **IL2CPP**, только **ARM64**, Build App Bundle (Google Play), Package Name `com.vexbyr.shyraq`, Version `1.0.0`, Bundle Version Code `1`, Minimum API 26, Target API 36 (Android 16: этого требует Google Play для новых приложений с 31.08.2026), Company Name `vexbyr`.
+- Иконка: `AppIcon_512` (адаптивная: фон и передний слой сделаны из неё: `AppIcon_adaptive_bg` / `AppIcon_adaptive_fg`).
+- Тестовый APK: File → Build Profiles → Android → снять Build App Bundle → Build, файл сохранить в `KOK_builds/` (папка в `.gitignore`).
+- **Подписанный AAB:** keystore создаётся в Unity (Project Settings → Player → Publishing Settings → Keystore Manager) и хранится **вне папки проекта**, например `C:\Users\sabri\Downloads\almasDOWNLOADS\Unity\KOK_keys\shyraq-release.keystore`. Пароль и alias записываются в менеджер паролей, **не в файлы проекта**. В `.gitignore`: `*.keystore`, `*.jks`, `KOK_keys/`. Потом: Custom Keystore → выбрать файл → ввести пароль → включить Build App Bundle → Build.
+- Сборки и кэш (`KOK_builds/`, `Library/`, `Build/`) в репозиторий не попадают.
+
+## Object pooling
+Пулы сделаны на `UnityEngine.Pool.ObjectPool`: так не создаются и не удаляются объекты на каждый выстрел и каждую вспышку (меньше работы сборщика мусора и просадок кадров):
+- **Жарқыл:** `Lantern` создаёт пул снарядов `Flash` (6 в начале уровня, максимум 20). Выстрел берёт снаряд из пула, попадание или конец времени жизни возвращает его.
+- **Частицы:** `Fx.Spawn(prefab, position)` берёт эффект из `FxPool` (на объекте GameController, по одному пулу на каждый префаб эффекта). `PooledFx` перезапускает частицы и сам возвращает объект в пул, когда все частицы кончились.
+- Пулы лежат в полях объектов сцены (не `static`): исчезают вместе со сценой.
 
 ## Assets and licenses
 **Арт.** Весь арт сделан для этого проекта: спрайты героини, босса, врагов A10 и духов сгенерированы в [PixelLab](https://pixellab.ai) и доработаны скриптами Python + Pillow, остальное нарисовано своим кодом на Python + Pillow. PixelLab: пробный тариф, использование по [Terms of Service](https://pixellab.ai/termsofservice).
@@ -124,6 +175,7 @@
 | Снаряд Албасты (2 кадра) | `Assets/Art/Enemies/AlbastyProjectile_0..1` | Свой код Python + Pillow, без генеративных моделей | — |
 | Духи: обычный, малый, заморожены | `Assets/Art/Enemies/Spirit_normal`, `Spirit_frozen`, `Spirit_small`, `Spirit_small_frozen` | PixelLab: дух — create_image_pixen, малый дух — edit_image_pixen (перерисован в 32x32) | Pillow: полупрозрачный низ, багровая палитра малого духа, заморозка — перекраска |
 | Иконка приложения | `Assets/Art/UI/AppIcon_512` | Свой код Python + Pillow; фигура Ару — кадр `Aru_aim_0` (PixelLab) | — |
+| Слои адаптивной иконки | `Assets/Art/UI/AppIcon_adaptive_bg`, `AppIcon_adaptive_fg` | Из `AppIcon_512` скриптом Pillow, без новых генераций | Фон — градиент из цветов краёв иконки, передний слой — иконка в 66% холста |
 | Тайлы всех уровней, фоны, декор (юрта, балбал, кулпытас, мазар, кол Темірқазық, кони) | `Assets/Art/Tiles`, `Backgrounds`, `Props` | Свой код Python + Pillow, без генеративных моделей | — |
 | Звёзды, масло, ворота, луч, Жарқыл, эффекты | `Assets/Art/Props`, `Light`, `FX` | Свой код Python + Pillow, без генеративных моделей | — |
 | Частицы A13: искра, блик звезды, пыль, уголёк, свечение | `Assets/Art/FX/spark`, `star_sparkle`, `star_sparkle_16`, `dust`, `ember`, `glow` | Свой код Python + Pillow, без генеративных моделей | Цвета из палитры игры |

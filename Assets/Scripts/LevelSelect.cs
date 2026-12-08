@@ -13,8 +13,18 @@ public class LevelSelect : MonoBehaviour
     [SerializeField] LevelData[] levels;            // Level_01, Level_02, Level_03 — по порядку кнопок
     [SerializeField] Button[] levelButtons;
     [SerializeField] TMP_Text[] levelLabels;
-    [SerializeField] GameObject confirmResetPanel;  // «Reset all progress? Settings are kept.» Yes / No
+    [SerializeField] GameObject confirmResetPanel;  // «Сбросить весь прогресс?» Да / Нет
     [SerializeField] Color lockedColor = new Color(1f, 1f, 1f, 0.4f);   // тусклый текст закрытого уровня (вид)
+
+    void OnEnable()
+    {
+        Loc.Changed += Refresh;
+    }
+
+    void OnDisable()
+    {
+        Loc.Changed -= Refresh;
+    }
 
     // С экрана итогов нажали «Level select» — меню сразу показывает это окно
     void Start()
@@ -41,6 +51,7 @@ public class LevelSelect : MonoBehaviour
     // Перерисовать кнопки по сохранению
     void Refresh()
     {
+        if (!panel.activeSelf) return;   // окно закрыто — рисовать нечего
         SaveData save = SaveSystem.Current;
         for (int i = 0; i < levels.Length; i++)
         {
@@ -54,12 +65,12 @@ public class LevelSelect : MonoBehaviour
     // Текст на кнопке: номер и название, потом рекорд или «Locked»
     string LevelText(LevelData level, SaveData save, bool unlocked)
     {
-        string title = level.levelNumber + ". " + level.displayName;
-        if (!unlocked) return title + "\nLocked";
+        string title = level.levelNumber + ". " + Loc.Get(level.nameKey);
+        if (!unlocked) return title + "\n" + Loc.Get("menu.locked");
 
         LevelRecord record = save.GetRecord(level.levelNumber);
-        if (record == null) return title + "\nNew";
-        return title + "\nStars " + record.bestStars + " / " + level.starsRequired + "\nBest " + record.bestScore;
+        if (record == null) return title + "\n" + Loc.Get("menu.new");
+        return title + "\n" + Loc.Get("results.stars") + " " + record.bestStars + " / " + level.starsRequired + "\n" + Loc.Get("menu.best") + " " + record.bestScore;
     }
 
     // Кнопка уровня → On Click (номер кнопки 0, 1, 2)

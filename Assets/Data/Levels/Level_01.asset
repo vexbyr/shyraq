@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelNumber: 1
   displayName: Dala
+  nameKey: level.1
   sceneName: Level1
   nextLevel: {fileID: 11400000, guid: 76e6b2c84e4112a4993a1d6ee4977e96, type: 2}
   starsRequired: 6

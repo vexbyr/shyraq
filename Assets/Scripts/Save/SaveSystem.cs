@@ -110,6 +110,7 @@ public static class SaveSystem
         data.UpdateTotalScore();                            // сумму пересчитываем, а не верим файлу
         data.musicVolume = Mathf.Clamp(data.musicVolume, AudioVolume.MinVolume, 1f);   // как у ползунка: 0,0001..1
         data.sfxVolume = Mathf.Clamp(data.sfxVolume, AudioVolume.MinVolume, 1f);
+        if (!SaveData.IsKnownLanguage(data.language)) data.language = SaveData.DefaultLanguage();   // нет поля (старый файл) или чужой язык
         return data;
     }
 

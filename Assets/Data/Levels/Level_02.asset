@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelNumber: 2
   displayName: Sai
+  nameKey: level.2
   sceneName: Level2
   nextLevel: {fileID: 11400000, guid: 44a32cbd0c86d7146884c80436160e95, type: 2}
   starsRequired: 8

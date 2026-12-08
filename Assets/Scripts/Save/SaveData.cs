@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 // Всё, что игра хранит в save.json. [Serializable] — чтобы JsonUtility мог превратить объект в текст и обратно.
 // Только простые поля и List: Dictionary JsonUtility не сохраняет.
@@ -10,6 +11,7 @@ public class SaveData
     public const int CurrentVersion = 1;    // меняем, если поменяется формат файла
     public const int LevelCount = 3;        // уровни 1..3, другие номера в файле — ошибка
     public const float DefaultVolume = 0.8f;
+    public static readonly string[] Languages = { "kk", "ru", "en" };   // порядок кнопок ҚАЗ / РУС / ENG
 
     public int version;
     public List<int> unlockedLevels;
@@ -19,6 +21,7 @@ public class SaveData
     public float sfxVolume;                 // 0..1
     public bool showFps;                    // FPS counter on screen (off by default)
     public bool effectsOn;                  // particles, flash, shake, hit stop, post-processing (on by default)
+    public string language;                 // "kk", "ru" or "en"; old save files have no such field
 
     // Новая игра: открыт только уровень 1, рекордов нет, громкость 0,8
     public SaveData()
@@ -31,6 +34,18 @@ public class SaveData
         sfxVolume = DefaultVolume;
         showFps = false;
         effectsOn = true;
+        language = DefaultLanguage();
+    }
+
+    // Новая игра: русская система — русский язык, любая другая — английский
+    public static string DefaultLanguage()
+    {
+        return Application.systemLanguage == SystemLanguage.Russian ? "ru" : "en";
+    }
+
+    public static bool IsKnownLanguage(string code)
+    {
+        return System.Array.IndexOf(Languages, code) >= 0;
     }
 
     public bool IsUnlocked(int levelNumber)

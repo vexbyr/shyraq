@@ -1088,6 +1088,7 @@ GameObject:
   - component: {fileID: 673076263}
   - component: {fileID: 673076265}
   - component: {fileID: 673076264}
+  - component: {fileID: 673076266}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -1260,6 +1261,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &673076266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673076262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l3_khan
 --- !u!1 &679070284
 GameObject:
   m_ObjectHideFlags: 0
@@ -1784,6 +1798,7 @@ GameObject:
   - component: {fileID: 1314111684}
   - component: {fileID: 1314111686}
   - component: {fileID: 1314111685}
+  - component: {fileID: 1314111687}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -1954,6 +1969,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1314111687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314111683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l3_summit
 --- !u!1 &1350102826
 GameObject:
   m_ObjectHideFlags: 0
@@ -1965,6 +1993,7 @@ GameObject:
   - component: {fileID: 1350102827}
   - component: {fileID: 1350102829}
   - component: {fileID: 1350102828}
+  - component: {fileID: 1350102830}
   m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
@@ -2135,6 +2164,19 @@ MeshRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1350102830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350102826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df9a5fc1b10afa4ea03b57acfe0d0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: hint.l3_title
 --- !u!1 &1378067898
 GameObject:
   m_ObjectHideFlags: 0
