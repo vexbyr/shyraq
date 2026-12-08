@@ -7,9 +7,9 @@ I noticed that the boss's lasso attack hitbox was much longer than the rope show
 **2026-11-20 — Playtest 1 (old build)**  
 I tested the game with players and recorded the number of attempts needed to complete each level.
 
-- Level 1: 2 and 3 attempts.
-- Level 2: 5 and 6 attempts.
-- Level 3: 7 and 9 attempts.
+* Level 1: 2 and 3 attempts.
+* Level 2: 5 and 6 attempts.
+* Level 3: 7 and 9 attempts.
 
 I observed that most deaths on Level 2 were caused by Bura and Albasty, while the boss caused difficulties on Level 3. On Level 1, players often fell from platforms and did not understand the light mechanic.
 
@@ -19,18 +19,18 @@ After testing the boss fight myself, I found another issue with the lasso attack
 **2026-11-21 — Gameplay Improvements**  
 Based on the first playtest and my own testing, I made several gameplay adjustments:
 
-- Increased Bura's vertical detection tolerance from 1.5 to 3 so it could detect the player more reliably.
-- Fixed Bura's wind-up animation so that jumping would not cancel its attack.
-- Increased the wolf's chase speed from 4 to 7.2 to make its movement more effective.
-- Increased Bura's maximum charge time from 1.2 to 1.8 seconds.
-- Replaced the original joystick with TouchStick after experiencing freezing issues. I could not consistently reproduce the freezing problem, but decided to change the joystick implementation.
+* Increased Bura's vertical detection tolerance from 1.5 to 3 so it could detect the player more reliably.
+* Fixed Bura's wind-up animation so that jumping would not cancel its attack.
+* Increased the wolf's chase speed from 4 to 7.2 to make its movement more effective.
+* Increased Bura's maximum charge time from 1.2 to 1.8 seconds.
+* Replaced the original joystick with TouchStick after experiencing freezing issues. I could not consistently reproduce the freezing problem, but decided to change the joystick implementation.
 
 **2026-11-21 — Playtest 2 (new build, approximately 04:00)**  
 I tested the updated build again with the same tester who had played the previous version.
 
-- Level 1: 1 attempt.
-- Level 2: 3 attempts.
-- Level 3: 2 attempts.
+* Level 1: 1 attempt.
+* Level 2: 3 attempts.
+* Level 3: 2 attempts.
 
 The results showed improvement compared with the first playtest. However, the tester had already played the game before, so familiarity with the levels may also have influenced the results.
 
@@ -43,7 +43,7 @@ I asked the agent to move all balance numbers out of the scripts into Scriptable
 The three levels are now built from LevelData assets: enemies, spawn points, stars needed, start oil and a target time. One LevelLoader script loads any level. Two problems came up: the boss summon points were objects in the scene, so the boss could not be spawned from data. They became offsets inside the boss prefab. The heroine is not spawned again; she is moved to the start point, because the HUD, pause and camera already reference her. The GDD did not have a target time or a score, but the brief asks for time and best score, so I added a score based on stars and time.
 
 **2026-11-23**
-Progress, best score, unlocked levels and volume settings are saved to save.json in persistentDataPath. The game saves after a level, when settings change and when the app is paused. The file is written to a temporary file first and then replaces save.json. If save.json is broken, the game copies it to save_broken.json and starts with default values instead of crashing. I added a Reset Progress button with a confirm panel and a level select that shows locked levels.
+Progress, best score, unlocked levels and volume settings are saved to save.json in persistentDataPath. The game saves after a level, when settings change and when the app is paused. The file is written to a temporary file first and then replaces save.json. If save.json is broken, the game copies it to save\_broken.json and starts with default values instead of crashing. I added a Reset Progress button with a confirm panel and a level select that shows locked levels.
 
 **2026-11-24 - UI fixes**
 The agent hid the star on the menu logo with an Image "Filled" trick. It worked, but it was hard to explain and easy to break, so I replaced it with a separate logo sprite without the star. I also stopped the menu background from stretching, swapped the pause buttons (Continue at the bottom, Settings as a gear icon), put Play, Settings and Quit in one row, and made the main menu hide behind the settings window.
@@ -78,6 +78,7 @@ On death I heard two sounds at once: the death sound and the lose jingle. I repl
 **Baseline.** Before any effects the game ran at 58–60 FPS on the Android Studio emulator, including the boss fight. I also set the target frame rate to 60, because Android limits Unity games to 30 FPS by default.
 
 **Where the agent was wrong, and what I changed**
+
 1. **Bloom did nothing.** The agent set the bloom threshold to 1.2, but sprites are never brighter than 1.0, so nothing glowed. We lowered the threshold to 0.9. We also lowered contrast from 12 to 6 and vignette from 0.2 to 0.15, because the corners became about 40% darker and the night looked too heavy.
 2. **Particles were wrong twice.** The first version was too small to see. The "brighter" version was too strong. I asked for something in the middle, closer to the first version: about half the particles (6–18 per effect), smaller size, shorter lifetime, lower alpha on additive particles. Bloom adds more glow later, so the base effect stays modest.
 3. **The pause menu was messy.** The agent put the Effects and FPS switches into the pause window wherever there was free space, so they hung under the title and touched the frame. I moved both switches to Settings and rebuilt the pause menu as one clean column: Continue, Restart, Settings, Menu.
@@ -85,9 +86,10 @@ On death I heard two sounds at once: the death sound and the lose jingle. I repl
 5. **Hit flash.** It uses a MaterialPropertyBlock, so no new material is created on every hit. The flash lasts 0.1 s: white on enemies, red on the player. The player now starts blinking only after a 0.1 s pause, otherwise the red flash would never be visible.
 
 **Safety decisions**
-- Hit stop is 0.05 s and returns using real time. I tested hit stop followed by pause, and hit stop followed by player death and restart: time scale always returned to 1. A second hit stop cannot start while one is active.
-- Win particles on Levels 1–2 start when the gate opens, not when the player enters it, because the results screen stops time and the particles would freeze.
-- Effects OFF disables everything: particles, fireflies, hit flash, shake, hit stop and the post-processing volume.
+
+* Hit stop is 0.05 s and returns using real time. I tested hit stop followed by pause, and hit stop followed by player death and restart: time scale always returned to 1. A second hit stop cannot start while one is active.
+* Win particles on Levels 1–2 start when the gate opens, not when the player enters it, because the results screen stops time and the particles would freeze.
+* Effects OFF disables everything: particles, fireflies, hit flash, shake, hit stop and the post-processing volume.
 
 **Measurements.** The FPS screenshot and the Profiler capture were taken on the Android Studio emulator (Pixel 8), because I do not have a suitable Android phone for these criteria. With all effects on, the emulator shows about 39–58 FPS, above the 30 FPS target. The emulator runs on a PC, so these numbers show the load of the effects, not real phone speed. In the Profiler, GC allocation per frame is only 32 B.
 
@@ -112,3 +114,10 @@ The first APK build failed after 43 minutes. The university network replaced Goo
 
 **Not done yet**
 The level hints still show keyboard keys (E, A / D) instead of the on-screen buttons, and the WIN text is not translated. I want to fix this after the submission.
+
+\*\*2026-12-08 — Phone test in class\*\*
+
+I showed the APK on a phone in class. The teacher played the game himself: menu, levels, ads and languages worked.
+
+
+
