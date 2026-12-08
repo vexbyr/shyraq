@@ -92,3 +92,23 @@ On death I heard two sounds at once: the death sound and the lose jingle. I repl
 **Measurements.** The FPS screenshot and the Profiler capture were taken on the Android Studio emulator (Pixel 8), because I do not have a suitable Android phone for these criteria. With all effects on, the emulator shows about 39–58 FPS, above the 30 FPS target. The emulator runs on a PC, so these numbers show the load of the effects, not real phone speed. In the Profiler, GC allocation per frame is only 32 B.
 
 **Not checked yet.** I have not confirmed by eye that the boss flash and shake look right, that the Bura wind-up and the boss rope stay readable with bloom, and that the landing dust is visible enough.
+
+## Assignment 14–15 — Release Sprint
+
+**2026-12-06 — Object pooling**
+I asked the agent to put the Zharqyl projectile and the particle effects into ObjectPools instead of Instantiate/Destroy. After pooling, one Zharqyl counts only one hit, even if it touches two objects in the same physics step. Before, it could hit two. I kept this, because one shot = one hit is fairer and easier to explain. I did not pool the Albasty projectile, two pools were enough.
+
+**2026-12-06 — Unexpected changes**
+Before committing, I saw that HitFlash.cs and the HitFlash shader graph were changed since December 2, but I did not ask for that. I reverted both files to the A13 version, because that version was tested and submitted. Then I checked that the hit flash still works on enemies and on Aru.
+
+**2026-12-06 — Languages**
+The game now has Kazakh, Russian and English. The agent checked the font: LiberationSans already has all Kazakh letters (ә ғ қ ң ө ұ ү һ і), so we only rebuilt the font atlas and did not add a new font. The language is saved in save.json, and old saves without this field still load.
+
+**2026-12-06 — Ads**
+Only Google's test ad IDs are used. Banner only in the menus, interstitial only between levels and not more often than every 180 seconds, rewarded ad gives +50 oil in the pause menu once per level. The oil is given only in the reward callback: if the ad is closed early, there is no reward. I tested all three ad types on my Android phone.
+
+**2026-12-07 — Build**
+The first APK build failed after 43 minutes. The university network replaced Google's certificates, so Gradle could not download the ad libraries. The second build worked in less than 2 minutes. I created the keystore myself and keep it outside the project folder, so it is not in the repository. I checked with keytool that the AAB is signed with my key.
+
+**Not done yet**
+The level hints still show keyboard keys (E, A / D) instead of the on-screen buttons, and the WIN text is not translated. I want to fix this after the submission.
