@@ -26,6 +26,9 @@ public class LevelResults : MonoBehaviour
             + "\n" + Loc.Get("results.score") + " " + score;
         newBestText.SetActive(newBest);
         nextButton.SetActive(GameSession.CurrentLevel.nextLevel != null);
+
+        // Онлайн-рекорд: отправляем в фоне, без сети игра продолжает работать (см. ScoreApi)
+        StartCoroutine(ScoreApi.PostScore(SaveSystem.Current.playerName, score, GameSession.CurrentLevel.levelNumber));
     }
 
     // 83,4 секунды → «1:23»

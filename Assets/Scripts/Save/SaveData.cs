@@ -22,6 +22,7 @@ public class SaveData
     public bool showFps;                    // FPS counter on screen (off by default)
     public bool effectsOn;                  // particles, flash, shake, hit stop, post-processing (on by default)
     public string language;                 // "kk", "ru" or "en"; old save files have no such field
+    public string playerName;               // имя для онлайн-рекордов (поле ввода в меню)
 
     // Новая игра: открыт только уровень 1, рекордов нет, громкость 0,8
     public SaveData()
@@ -35,6 +36,7 @@ public class SaveData
         showFps = false;
         effectsOn = true;
         language = DefaultLanguage();
+        playerName = "Player";
     }
 
     // Новая игра: русская система — русский язык, любая другая — английский
