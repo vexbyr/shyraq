@@ -161,6 +161,34 @@ Android-зависимости (play-services-ads и др.) прописаны �
 - **Частицы:** `Fx.Spawn(prefab, position)` берёт эффект из `FxPool` (на объекте GameController, по одному пулу на каждый префаб эффекта). `PooledFx` перезапускает частицы и сам возвращает объект в пул, когда все частицы кончились.
 - Пулы лежат в полях объектов сцены (не `static`): исчезают вместе со сценой.
 
+## Онлайн-рекорды
+
+Таблица рекордов хранится в Firebase Realtime Database и работает через REST API (`UnityWebRequest`, без Firebase SDK).
+
+- **Отправка:** после прохождения уровня `LevelResults.Show` запускает `ScoreApi.PostScore`, а та делает `POST {base}/shyraq_scores.json` с телом `{name, score, level, createdAt}` (JSON через `JsonUtility`).
+- **Имя игрока:** поле ввода в правом верхнем углу главного меню. Имя сохраняется в `save.json` (поле `playerName`).
+- **Экран «Рекорды»:** кнопка в главном меню. Он делает `GET {base}/shyraq_scores.json?orderBy=%22score%22&limitToLast=20`. Firebase отвечает словарём `id → запись`, `JsonUtility` словари не читает, поэтому ответ разбирает Newtonsoft (`JObject`, пакет `com.unity.nuget.newtonsoft-json`). Поле `score` читается безопасно (число, дробь или строка, иначе 0), список сортируется по убыванию очков.
+- **Состояния:** спиннер «Загрузка...» → список, либо «Нет соединения с интернетом» и кнопка «Повторить». Таймаут запроса 10 с. Без сети игра не падает: ошибка запроса и плохой JSON (`try/catch`) приводят к экрану ошибки.
+- **Сборка из командной строки:** `Unity.exe -batchmode -quit -projectPath . -executeMethod BuildScript.BuildAndroid` → `Builds/Shyraq.apk`.
+
+### Пункт рубрики → файл
+
+| Пункт рубрики | Файл |
+|---|---|
+| Сеть / REST API (GET, POST, таймаут, обработка ошибок) | `Assets/Scripts/Network/ScoreApi.cs` |
+| Парсинг JSON-ответа (Newtonsoft, словарь) | `Assets/Scripts/Network/ScoreApi.cs` (`Parse`) |
+| Модель данных сети | `Assets/Scripts/Data/ScoreEntry.cs` |
+| UI состояний: загрузка / список / ошибка + «Повторить» | `Assets/Scripts/Network/RecordsScreen.cs` |
+| Отправка рекорда после уровня | `Assets/Scripts/LevelResults.cs` |
+| Сохранение прогресса (JSON, persistentDataPath) | `Assets/Scripts/Save/SaveSystem.cs`, `Assets/Scripts/Save/SaveData.cs` |
+| Сохранение при сворачивании | `Assets/Scripts/Save/SaveOnPause.cs` |
+| Настройки (громкость, AudioMixer) | `Assets/Scripts/Save/AudioVolume.cs`, `Assets/Scripts/SettingsPanel.cs` |
+| ScriptableObject-данные | `Assets/Scripts/Data/*.cs` |
+| Локализация | `Assets/Scripts/Localization/Loc.cs` |
+| Реклама | `Assets/Scripts/Ads/AdsManager.cs` |
+| Object pooling | `Assets/Scripts/FxPool.cs` |
+| Сборка APK | `Assets/Scripts/Editor/BuildScript.cs` |
+
 ## Assets and licenses
 **Арт.** Весь арт сделан для этого проекта: спрайты героини, босса, врагов A10 и духов сгенерированы в [PixelLab](https://pixellab.ai) и доработаны скриптами Python + Pillow, остальное нарисовано своим кодом на Python + Pillow. PixelLab: пробный тариф, использование по [Terms of Service](https://pixellab.ai/termsofservice).
 
