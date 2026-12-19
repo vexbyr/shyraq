@@ -58,7 +58,8 @@ public class RecordsScreen : MonoBehaviour
         spin.GetComponent<Image>().color = new Color(1f, 0.85f, 0.4f);
 
         retryButton = CreateButton(panel.transform, "Повторить", new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(260f, 70f), Load);
-        CreateButton(panel.transform, "Назад", new Vector2(0.5f, 0f), new Vector2(0f, 60f), new Vector2(220f, 70f), Close);
+        // Слева сверху: внизу по центру кнопку закрывает рекламный баннер
+        CreateButton(panel.transform, "Назад", new Vector2(0f, 1f), new Vector2(130f, -50f), new Vector2(220f, 70f), Close);
         panel.SetActive(false);
     }
 
